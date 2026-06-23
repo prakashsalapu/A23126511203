@@ -1,38 +1,39 @@
-    import axios from "axios";
+import axios from "axios";
 
-    const LOG_API =
-    "http://4.224.186.213/evaluation-service/logs";
+const LOG_API =
+  import.meta.env.VITE_LOG_API;
 
-    export const Log = async (
-    stack,
-    level,
-    packageName,
-    message,
-    token
-    ) => {
-    console.log("TOKEN:", token);
+const ACCESS_TOKEN =
+  import.meta.env.VITE_ACCESS_TOKEN;
 
-    try {
-        const response = await axios.post(
-        LOG_API,
-        {
-            stack,
-            level,
-            package: packageName,
-            message
+export const Log = async (
+  stack,
+  level,
+  packageName,
+  message
+) => {
+  try {
+    const response = await axios.post(
+      LOG_API,
+      {
+        stack,
+        level,
+        package: packageName,
+        message,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${ACCESS_TOKEN}`,
+          "Content-Type": "application/json",
         },
-        {
-            headers: {
-            Authorization: `Bearer ${token}`
-            }
-        }
-        );
+      }
+    );
 
-        return response.data;
-    } catch (error) {
-        console.error(
-        "Logging Failed:",
-        error.response?.data || error.message
-        );
-    }
-    };
+    return response.data;
+  } catch (error) {
+    console.error(
+      "Logging Failed:",
+      error.response?.data || error.message
+    );
+  }
+};
